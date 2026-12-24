@@ -113252,6 +113252,87 @@
     }
   },
   {
+    "file_name": "spiderman-rainy-night",
+    "file_cache_name": "spiderman-rainy-night.webp",
+    "file_main_name": "spiderman-rainy-night.jpg",
+    "width": 1440,
+    "height": 2561,
+    "resolution": "2K",
+    "orientation": "Mobile",
+    "timestamp": "2026-12-24T21:50:54.704445+00:00",
+    "category": "#art",
+    "data": {
+      "suggested_filename": "spiderman-rainy-night",
+      "category": "#art",
+      "character_names": [
+        "Spider-Man"
+      ],
+      "series": "Marvel",
+      "art_style": "3d-render",
+      "primary_colors": [
+        "blue",
+        "red",
+        "navy",
+        "charcoal",
+        "black"
+      ],
+      "secondary_colors": [
+        "silver",
+        "orange"
+      ],
+      "color_palette": "cool-tones",
+      "mood": "dramatic",
+      "technique": "3d-rendering",
+      "scene_description": "Spider-Man clings to a metallic structure during a heavy rainstorm in a dark city.",
+      "character_details": {
+        "hair_color": "unknown",
+        "eye_color": "white",
+        "clothing_style": "futuristic",
+        "pose": "crouching",
+        "facial_expression": "neutral"
+      },
+      "environment": "urban",
+      "lighting": "night",
+      "composition": "centered",
+      "art_quality": "high-detail",
+      "style_influences": [
+        "realistic",
+        "superhero",
+        "cinematic"
+      ],
+      "objects": [
+        "spider-man suit",
+        "metal structure",
+        "rain"
+      ],
+      "textures": [
+        "metallic",
+        "water",
+        "fabric"
+      ],
+      "type": "full-body-character",
+      "tags": [
+        "spiderman",
+        "marvel",
+        "superhero",
+        "rain",
+        "night",
+        "city",
+        "action",
+        "hero",
+        "web-slinger",
+        "peter-parker",
+        "cinematic",
+        "digital-art",
+        "storm",
+        "dark",
+        "dramatic",
+        "superhero-wallpaper",
+        "marvel-comics"
+      ]
+    }
+  },
+  {
     "file_name": "spiderman-swinging",
     "file_cache_name": "spiderman-swinging.webp",
     "file_main_name": "spiderman-swinging.jpg",
