@@ -159,6 +159,61 @@ def get_processed_maps(conn: sqlite3.Connection) -> tuple[set[str], set[str], se
     return done_paths, done_hashes, used_names
 
 
+def seed_db_from_index(conn: sqlite3.Connection) -> int:
+    """
+    Seed SQLite from an existing index.json when running without a persistent
+    processed_files.db (e.g., inside GitHub Actions). Preserves all existing
+    entries and prevents slug collisions.
+    """
+    if not INDEX_FILE.exists():
+        return 0
+    try:
+        entries = json.loads(INDEX_FILE.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise RuntimeError(f"Failed to parse existing {INDEX_FILE}: {exc}") from exc
+    if not isinstance(entries, list):
+        raise RuntimeError(f"Expected JSON array in {INDEX_FILE}")
+
+    seeded = 0
+    now_iso = datetime.now(timezone.utc).isoformat()
+    for entry in entries:
+        if not isinstance(entry, dict) or not entry.get("file_name"):
+            continue
+        fname = str(entry["file_name"])
+        exists = conn.execute(
+            "SELECT 1 FROM wallpapers WHERE file_name = ?", (fname,)
+        ).fetchone()
+        if exists:
+            continue
+        conn.execute(
+            """
+            INSERT INTO wallpapers (
+                source_path, sha256, file_name, file_main_name, file_cache_name,
+                width, height, resolution, orientation, timestamp,
+                category, analysis_json, status, processed_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'done', ?)
+            """,
+            (
+                f"indexed://{fname}",
+                None,
+                fname,
+                str(entry.get("file_main_name", "")),
+                str(entry.get("file_cache_name", "")),
+                int(entry.get("width") or 0),
+                int(entry.get("height") or 0),
+                str(entry.get("resolution") or "Unknown"),
+                str(entry.get("orientation") or "Unknown"),
+                str(entry.get("timestamp") or ""),
+                str(entry.get("category") or "#art"),
+                json.dumps(entry.get("data") or {}, ensure_ascii=False),
+                now_iso,
+            ),
+        )
+        seeded += 1
+    conn.commit()
+    return seeded
+
+
 def reserve_unique_name(base_slug: str, used_names: set[str]) -> str:
     slug = sanitize_slug(base_slug)
     candidate = slug
@@ -822,6 +877,16 @@ def run_pipeline(args: argparse.Namespace) -> None:
 
     conn = init_db()
 
+    if args.sync_from_index:
+        seeded = seed_db_from_index(conn)
+        if seeded:
+            print(f"Seeded {seeded} existing entries from {INDEX_FILE.name}.")
+
+    if args.delete_source and source_dir.resolve() != NEW_DIR.resolve():
+        raise RuntimeError(
+            f"--delete-source is restricted to {NEW_DIR} for safety (got {source_dir})."
+        )
+
     if args.rebuild_index:
         count = rebuild_index(conn)
         print(f"Rebuilt {INDEX_FILE} with {count} entries.")
@@ -967,6 +1032,12 @@ def run_pipeline(args: argparse.Namespace) -> None:
                 succeeded += 1
                 print(f"  + {final_name} ({cat}, {w}x{h} {res} {orient}) <- {path.name}")
 
+                if args.delete_source:
+                    try:
+                        path.unlink()
+                    except OSError as exc:
+                        print(f"  [Warn] Could not remove processed upload {path.name}: {exc}")
+
             conn.commit()
             total_indexed = rebuild_index(conn)
             elapsed_m = (time.monotonic() - started) / 60.0
@@ -997,6 +1068,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model", type=str, default=None, help="Override GEMINI_MODEL")
     parser.add_argument("--source", type=str, default=None, help="Override SOURCE_DIR")
     parser.add_argument("--no-rename", action="store_true", help="Keep sanitized original filenames")
+    parser.add_argument(
+        "--sync-from-index",
+        action="store_true",
+        help="Seed SQLite from existing index.json before processing (for stateless CI runs)",
+    )
+    parser.add_argument(
+        "--delete-source",
+        action="store_true",
+        help="Remove each source image from new/ after it is successfully indexed",
+    )
     return parser
 
 
