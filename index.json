@@ -35355,6 +35355,85 @@
     }
   },
   {
+    "file_name": "dark-samurai-blade",
+    "file_cache_name": "dark-samurai-blade.webp",
+    "file_main_name": "dark-samurai-blade.jpg",
+    "width": 1080,
+    "height": 1920,
+    "resolution": "1080p",
+    "orientation": "Mobile",
+    "timestamp": "2026-12-27T03:52:12.810911+00:00",
+    "category": "#art",
+    "data": {
+      "suggested_filename": "dark-samurai-blade",
+      "category": "#art",
+      "character_names": [],
+      "series": "unknown",
+      "art_style": "3d-render",
+      "primary_colors": [
+        "black",
+        "charcoal",
+        "silver",
+        "gray"
+      ],
+      "secondary_colors": [
+        "red",
+        "white"
+      ],
+      "color_palette": "monochromatic",
+      "mood": "dramatic",
+      "technique": "3d-rendering",
+      "scene_description": "A close-up, low-angle shot of a katana being drawn from its scabbard by a dark, armored figure.",
+      "character_details": {
+        "hair_color": "unknown",
+        "eye_color": "unknown",
+        "clothing_style": "fantasy",
+        "pose": "unknown",
+        "facial_expression": "unknown"
+      },
+      "environment": "abstract-background",
+      "lighting": "dramatic",
+      "composition": "centered",
+      "art_quality": "high-detail",
+      "style_influences": [
+        "cyberpunk",
+        "fantasy",
+        "dark-fantasy"
+      ],
+      "objects": [
+        "katana",
+        "armor",
+        "scabbard"
+      ],
+      "textures": [
+        "metallic",
+        "fabric"
+      ],
+      "type": "weapon",
+      "ai_check": "gen",
+      "tags": [
+        "AI Gen",
+        "samurai",
+        "katana",
+        "sword",
+        "dark",
+        "warrior",
+        "blade",
+        "armor",
+        "fantasy",
+        "monochrome",
+        "cinematic",
+        "sharp",
+        "weapon",
+        "stealth",
+        "ninja",
+        "abstract",
+        "depth-of-field"
+      ],
+      "ai_source": "vision"
+    }
+  },
+  {
     "file_name": "dark-sunset-landscape",
     "file_cache_name": "dark-sunset-landscape.webp",
     "file_main_name": "dark-sunset-landscape.png",
